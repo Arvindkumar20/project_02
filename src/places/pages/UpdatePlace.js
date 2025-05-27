@@ -17,7 +17,7 @@ import ErrorModel from "../../shared/components/UiEement/ErrorModel.js"
 const UpdatePlace = () => {
   const  auth=useContext(AuthContext);
   const histiry=useHistory();
-  const placeId = useParams().placeId;
+  const {placeId} = useParams();
   const [loadedPlace,setLoadedPlace]=useState();
 const {sendRequest,error,clearError,isLoading}=useHttpClient();
   const [formState, inputHandler, setFormData] = useForm(

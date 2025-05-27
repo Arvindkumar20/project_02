@@ -34,8 +34,6 @@ if( event.target.files && event.target.files.length===1){
         }
         props.onInput(props.id,pickedFile,fileIsValid);
 }
- 
-
   const pickImageHandler = () => {
     filePickerRef.current.click();
   };

@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 // import 'dotenv/config';
+// import axios from "axios";
 import Card from '../../shared/components/UiEement/Card';
 import Button from '../../shared/components/FormElement/Button';
 import Modal from '../../shared/components/UiEement/Modal';
@@ -9,14 +10,45 @@ import ErrorModel from '../../shared/components/UiEement/ErrorModel.js';
 import LoadingSpinner from '../../shared/components/UiEement/LoadingSpinner.js';
 import { useHttpClient } from '../../shared/hooks/http-hook.js';
 import './PlaceItem.css';
+// import MapComponent from './MapComponent.js';
+import { useEffect } from 'react';
 
 const PlaceItem = props => {
+  const [userLocation, setUserLocation] = useState(null);
+  const [destination, setDestination] = useState(null);
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
   const auth = useContext(AuthContext);
   const [showMap, setShowMap] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
-  const openMapHandler = () => setShowMap(true);
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setUserLocation([position.coords.latitude, position.coords.longitude]);
+      },
+      (error) => {
+        console.error("Error getting location:", error);
+      }
+    );
+  }, []);
+
+  // const fetchCoordinates = async () => {
+  //   try {
+  //     const response = await axios.post("http://localhost:5000/api/geocode", {
+  //       address: props.address,
+  //     });
+  //     setDestination([response.data.latitude, response.data.longitude]);
+
+  //   } catch (error) {
+  //     console.error("Error fetching coordinates:", error);
+  //   }
+  // };
+
+  const openMapHandler = () => {
+    // fetchCoordinates();
+
+    setShowMap(true);
+  };
 
   const closeMapHandler = () => setShowMap(false);
 
@@ -33,7 +65,7 @@ const PlaceItem = props => {
     try {
       await sendRequest(`${process.env.REACT_APP_BACKEND_URL}/places/${props.id}`, 'DELETE',
         null,
-        {Authorization:'Bearer ' + auth.token}
+        { Authorization: 'Bearer ' + auth.token }
 
       );
       props.onDelete(props.id);
@@ -55,6 +87,7 @@ const PlaceItem = props => {
       >
         <div className="map-container">
           <Map center={props.coordinates} zoom={16} />
+          {/* <MapComponent userLocation={userLocation} destination={destination} /> */}
         </div>
       </Modal>
       <Modal
@@ -93,11 +126,11 @@ const PlaceItem = props => {
             <Button inverse onClick={openMapHandler}>
               VIEW ON MAP
             </Button>
-            {auth.userId ===props.creatorId && (
+            {auth.userId === props.creatorId && (
               <Button to={`/places/${props.id}`}>EDIT</Button>
             )}
 
-            {auth.userId ===props.creatorId && (
+            {auth.userId === props.creatorId && (
               <Button danger onClick={showDeleteWarningHandler}>
                 DELETE
               </Button>

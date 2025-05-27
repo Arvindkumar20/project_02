@@ -13,6 +13,7 @@ const UsersList = props => {
       </div>
     );
   }
+  console.log(props.items[0]._id)
 
   return (
     <ul className="users-list">

@@ -5,11 +5,7 @@ import {
   Redirect,
   Switch
 } from 'react-router-dom';
-// import Users from './user/pages/Users';
-// import NewPlace from './places/pages/NewPlaces';
-// import UserPlaces from './places/pages/UserPlaces';
-// import UpdatePlace from './places/pages/UpdatePlace';
-// import Auth from './user/pages/Auth';
+
 import MainNavigation from './shared/components/Navigation/MainNavigtion.js';
 import { AuthContext } from './shared/context/auth-context.js';
 import { useAuth } from './shared/hooks/auth-hook.js';

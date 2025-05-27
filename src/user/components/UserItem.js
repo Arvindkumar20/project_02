@@ -5,12 +5,13 @@ import Card from '../../shared/components/UiEement/Card';
 import './userItem.css';
 
 const UserItem = props => {
+  console.log(props.id)
   return (
     <li className="user-item" key={props.id}>
       <Card className="user-item__content">
         <Link to={`/${props.id}/places`}>
           <div className="user-item__image">
-            <Avatar image={`${process.env.REACT_APP_ASSET_URL}/${props.image} `}alt={props.name} />
+            <Avatar image={`${process.env.REACT_APP_ASSET_URL}/${props.image} `} alt={props.name} />
           </div>
           <div className="user-item__info">
             <h2>{props.name}</h2>

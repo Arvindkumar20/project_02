@@ -5,24 +5,25 @@ import ErrorModel from "../../shared/components/UiEement/ErrorModel.js";
 import LoadingSpinner from "../../shared/components/UiEement/LoadingSpinner.js";
 import { useEffect, useState ,useContext} from 'react';
 import { AuthContext } from '../../shared/context/auth-context.js';
+import { useParams } from 'react-router-dom/cjs/react-router-dom.min.js';
 
 const UserPlaces = () => {
   const [loadedPlaces,setLoadedPlaces]=useState();
   const {isLoading,error,clearError,sendRequest}=useHttpClient();
   const auth=useContext(AuthContext);
+  const {userId}=useParams();
   const uid = auth.userId;
-
   useEffect(()=>{
     const fetchPlaces = async () => {
       try {
-const responseData =await sendRequest(`${process.env.REACT_APP_BACKEND_URL}/places/user/${uid}`)
+const responseData =await sendRequest(`${process.env.REACT_APP_BACKEND_URL}/places/user/${userId}`)
         setLoadedPlaces(responseData.places);
       } catch (error) {
         // console.log(error)
       }
     }
     fetchPlaces();
-  },[sendRequest,uid]);
+  },[sendRequest,userId]);
   const placeDeleteHandler=(deletedPlace)=>{
 setLoadedPlaces(prevPlaces=>prevPlaces.filter(place=>place.id!==deletedPlace))
   }
